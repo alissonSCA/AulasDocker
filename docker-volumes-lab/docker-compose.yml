@@ -1,0 +1,180 @@
+# "x-team-base" é um "extension field" (prefixo x-): o Docker Compose
+# ignora completamente qualquer chave de topo que comece com "x-" como
+# definição de serviço — ele nunca tenta subir isso sozinho. Serve só
+# como modelo, reaproveitado pelos serviços teamNN abaixo via YAML
+# merge key ("<<: *team-base"). Mesma estrutura do docker-intro-lab e do
+# docker-build-lab.
+x-team-base: &team-base
+  build: .
+  image: docker-volumes-lab:latest
+  restart: unless-stopped
+  # privileged é o que permite rodar Docker DENTRO deste container
+  # (Docker-in-Docker) — sem isso "sudo apt install docker.io" até
+  # funciona, mas o daemon nunca sobe.
+  privileged: true
+  # cgroup: host ajuda o Docker aninhado a enxergar os cgroups do host
+  # em máquinas com cgroup v2 (padrão em distros recentes). Se o seu
+  # "docker compose" reclamar dessa chave (versão antiga do Compose),
+  # pode apagar esta linha em cada serviço — ver README.md, seção
+  # Troubleshooting.
+  cgroup: host
+  networks:
+    - lab-network
+
+services:
+  # 10 VMs para as equipes
+  team01:
+    <<: *team-base
+    container_name: team01-volumes-vm
+    hostname: team01-vm
+    ports:
+      - "2201:22"
+      - "8501:8080"
+    environment:
+      - TEAM_NUMBER=01
+      - TEAM_PASSWORD=team01pass
+    volumes:
+      - ./workspace/team01:/home/team01/entrega
+      - team01_docker_data:/var/lib/docker
+
+  team02:
+    <<: *team-base
+    container_name: team02-volumes-vm
+    hostname: team02-vm
+    ports:
+      - "2202:22"
+      - "8502:8080"
+    environment:
+      - TEAM_NUMBER=02
+      - TEAM_PASSWORD=team02pass
+    volumes:
+      - ./workspace/team02:/home/team02/entrega
+      - team02_docker_data:/var/lib/docker
+
+  team03:
+    <<: *team-base
+    container_name: team03-volumes-vm
+    hostname: team03-vm
+    ports:
+      - "2203:22"
+      - "8503:8080"
+    environment:
+      - TEAM_NUMBER=03
+      - TEAM_PASSWORD=team03pass
+    volumes:
+      - ./workspace/team03:/home/team03/entrega
+      - team03_docker_data:/var/lib/docker
+
+  team04:
+    <<: *team-base
+    container_name: team04-volumes-vm
+    hostname: team04-vm
+    ports:
+      - "2204:22"
+      - "8504:8080"
+    environment:
+      - TEAM_NUMBER=04
+      - TEAM_PASSWORD=team04pass
+    volumes:
+      - ./workspace/team04:/home/team04/entrega
+      - team04_docker_data:/var/lib/docker
+
+  team05:
+    <<: *team-base
+    container_name: team05-volumes-vm
+    hostname: team05-vm
+    ports:
+      - "2205:22"
+      - "8505:8080"
+    environment:
+      - TEAM_NUMBER=05
+      - TEAM_PASSWORD=team05pass
+    volumes:
+      - ./workspace/team05:/home/team05/entrega
+      - team05_docker_data:/var/lib/docker
+
+  team06:
+    <<: *team-base
+    container_name: team06-volumes-vm
+    hostname: team06-vm
+    ports:
+      - "2206:22"
+      - "8506:8080"
+    environment:
+      - TEAM_NUMBER=06
+      - TEAM_PASSWORD=team06pass
+    volumes:
+      - ./workspace/team06:/home/team06/entrega
+      - team06_docker_data:/var/lib/docker
+
+  team07:
+    <<: *team-base
+    container_name: team07-volumes-vm
+    hostname: team07-vm
+    ports:
+      - "2207:22"
+      - "8507:8080"
+    environment:
+      - TEAM_NUMBER=07
+      - TEAM_PASSWORD=team07pass
+    volumes:
+      - ./workspace/team07:/home/team07/entrega
+      - team07_docker_data:/var/lib/docker
+
+  team08:
+    <<: *team-base
+    container_name: team08-volumes-vm
+    hostname: team08-vm
+    ports:
+      - "2208:22"
+      - "8508:8080"
+    environment:
+      - TEAM_NUMBER=08
+      - TEAM_PASSWORD=team08pass
+    volumes:
+      - ./workspace/team08:/home/team08/entrega
+      - team08_docker_data:/var/lib/docker
+
+  team09:
+    <<: *team-base
+    container_name: team09-volumes-vm
+    hostname: team09-vm
+    ports:
+      - "2209:22"
+      - "8509:8080"
+    environment:
+      - TEAM_NUMBER=09
+      - TEAM_PASSWORD=team09pass
+    volumes:
+      - ./workspace/team09:/home/team09/entrega
+      - team09_docker_data:/var/lib/docker
+
+  team10:
+    <<: *team-base
+    container_name: team10-volumes-vm
+    hostname: team10-vm
+    ports:
+      - "2210:22"
+      - "8510:8080"
+    environment:
+      - TEAM_NUMBER=10
+      - TEAM_PASSWORD=team10pass
+    volumes:
+      - ./workspace/team10:/home/team10/entrega
+      - team10_docker_data:/var/lib/docker
+
+networks:
+  lab-network:
+    driver: bridge
+
+volumes:
+  team01_docker_data:
+  team02_docker_data:
+  team03_docker_data:
+  team04_docker_data:
+  team05_docker_data:
+  team06_docker_data:
+  team07_docker_data:
+  team08_docker_data:
+  team09_docker_data:
+  team10_docker_data:
