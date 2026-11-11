@@ -132,6 +132,6 @@ Resposta: 3) O usuário não está no grupo docker. Sem estar no grupo docker, s
 ## Como importar no Kahoot
 
 1. Em kahoot.com, crie um novo kahoot (**Create → Kahoot**).
-2. Em **Add question**, escolha **Import spreadsheet** (ou *Import from spreadsheet*).
-3. Envie o arquivo `Quiz_Kahoot_Dockerfile.xlsx`, confira a pré-visualização e confirme.
+2. Escolha a opção de criar/importar a partir de um arquivo (PDF).
+3. Envie o arquivo `Quiz_Kahoot_Dockerfile.pdf` (ou, se preferir, a planilha `Quiz_Kahoot_Dockerfile.xlsx`) e confira na pré-visualização se as 30 perguntas e as respostas corretas vieram iguais ao documento.
 4. Revise o título, a imagem de capa e salve.

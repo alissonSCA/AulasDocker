@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Laboratório Docker Compose — Stack Web</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #f8fafc; text-align: center; padding: 40px; }
+    .card { background: #1e293b; padding: 30px; border-radius: 12px; max-width: 600px; margin: 0 auto; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+    h1 { color: #38bdf8; }
+    p { font-size: 1.1rem; line-height: 1.6; }
+    .badge { display: inline-block; background: #0284c7; color: white; padding: 6px 14px; border-radius: 9999px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">Docker Compose Ativo</span>
+    <h1>Frontend em Nginx Conectado</h1>
+    <p>Esta página está sendo servida através de um <strong>bind mount</strong> no Compose.</p>
+    <p>No backend da mesma rede privada encontra-se um container <strong>PostgreSQL</strong> gravando em um <strong>named volume</strong>.</p>
+  </div>
+</body>
+</html>

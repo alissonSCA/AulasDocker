@@ -1,0 +1,46 @@
+services:
+  # Site da equipe, construído a partir do Dockerfile em ./site
+  site:
+    build: ./site
+    image: site-equipe:v1
+    ports:
+      - "${PORTA_SITE:-8080}:80"
+    depends_on:
+      banco:
+        condition: service_healthy
+    networks:
+      - rede-app
+
+  # Interface web para administrar o banco (acessa o banco pelo nome "banco")
+  adminer:
+    image: adminer:4.8.1
+    ports:
+      - "${PORTA_ADMINER:-8081}:8080"
+    depends_on:
+      banco:
+        condition: service_healthy
+    networks:
+      - rede-app
+
+  # Banco de dados: senhas vêm do arquivo .env, sem porta publicada
+  banco:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - dados-banco:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - rede-app
+
+volumes:
+  dados-banco:
+
+networks:
+  rede-app:

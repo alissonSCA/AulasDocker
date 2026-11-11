@@ -1,0 +1,38 @@
+services:
+  # Serviço de Frontend Web (Nginx com bind mount para edição rápida)
+  web:
+    image: nginx:alpine
+    container_name: web_servidor
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+    restart: always
+    environment:
+      - AMBIENTE=laboratorio
+    networks:
+      - rede_interna
+
+  # Serviço de Banco de Dados Relacional (PostgreSQL com named volume para persistência)
+  banco:
+    image: postgres:15-alpine
+    container_name: banco_dados
+    environment:
+      POSTGRES_USER: usuario_lab
+      POSTGRES_PASSWORD: senha_segura_123
+      POSTGRES_DB: sistema_academico
+    volumes:
+      - dados_postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - rede_interna
+
+# Declaração explícita de volumes persistentes
+volumes:
+  dados_postgres:
+    name: volume_dados_banco
+
+# Declaração da rede compartilhada entre os serviços
+networks:
+  rede_interna:
+    driver: bridge

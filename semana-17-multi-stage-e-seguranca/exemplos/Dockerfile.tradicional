@@ -1,0 +1,15 @@
+# DOCKERFILE TRADICIONAL (NÃO OTIMIZADO)
+# Problema: o compilador Go, o SDK inteiro e as ferramentas de sistema
+# continuam presentes na imagem final que vai para produção (~850 MB).
+
+FROM golang:1.21
+
+WORKDIR /app
+COPY main.go .
+
+RUN go build -o servidor main.go
+
+EXPOSE 8080
+
+# Roda como ROOT por padrão (inseguro)
+CMD ["./servidor"]

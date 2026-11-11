@@ -194,8 +194,42 @@ for i, (tema, q, ans, c, t, ex) in enumerate(Q, 1):
     L.append(f"**{i}. {q}**  \nResposta: {c}) {ans[c-1]}. {ex}\n")
 L += ["## Como importar no Kahoot", "",
       "1. Em kahoot.com, crie um novo kahoot (**Create → Kahoot**).",
-      "2. Em **Add question**, escolha **Import spreadsheet** (ou *Import from spreadsheet*).",
-      "3. Envie o arquivo `Quiz_Kahoot_Dockerfile.xlsx`, confira a pré-visualização e confirme.",
+      "2. Escolha a opção de criar/importar a partir de um arquivo (PDF).",
+      "3. Envie o arquivo `Quiz_Kahoot_Dockerfile.pdf` (ou, se preferir, a planilha `Quiz_Kahoot_Dockerfile.xlsx`) e confira na pré-visualização se as 30 perguntas e as respostas corretas vieram iguais ao documento.",
       "4. Revise o título, a imagem de capa e salve.", ""]
 (OUT / "Quiz_Kahoot_Gabarito.md").write_text("\n".join(L), encoding="utf-8")
 print("ok")
+
+# ---------------- PDF (importação por arquivo no Kahoot): texto simples e estruturado
+import html as _h
+LET = "ABCD"
+blocks = []
+for i, (tema, q, ans, c, t, ex) in enumerate(Q, 1):
+    opts = "".join(f"<li><b>{LET[k]})</b> {_h.escape(a)}</li>" for k, a in enumerate(ans))
+    blocks.append(f"""<section class="q"><h2>Pergunta {i}</h2>
+<p class="qt">{_h.escape(q)}</p><ul>{opts}</ul>
+<p class="ok">Resposta correta: {LET[c-1]}) {_h.escape(ans[c-1])}</p>
+<p class="meta">Tempo: {t} segundos</p></section>""")
+doc = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Quiz Kahoot - Dockerfile</title>
+<style>
+@page {{ size: A4; margin: 18mm 18mm; }}
+body {{ font-family: Inter, sans-serif; color:#111; font-size:12pt; }}
+h1 {{ font-size:20pt; margin:0 0 4pt; }} .sub {{ color:#444; margin:0 0 14pt; }}
+.q {{ break-inside: avoid; border-top:1px solid #ccc; padding:8pt 0 6pt; }}
+h2 {{ font-size:12pt; margin:0 0 3pt; color:#46178f; }}
+.qt {{ font-weight:700; margin:0 0 4pt; }}
+ul {{ list-style:none; margin:0 0 4pt; padding:0; }} li {{ margin:1.5pt 0; }}
+.ok {{ margin:2pt 0 0; color:#14532d; font-weight:600; }} .meta {{ margin:1pt 0 0; color:#555; font-size:10pt; }}
+</style></head><body>
+<h1>Quiz: Dockerfile e revisão de Docker</h1>
+<p class="sub">{len(Q)} perguntas de múltipla escolha, 4 alternativas cada, uma correta.</p>
+{''.join(blocks)}</body></html>"""
+(OUT / "Quiz_Kahoot_Dockerfile.html").write_text(doc, encoding="utf-8")
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b = p.chromium.launch(); pg = b.new_page()
+    pg.goto((OUT / "Quiz_Kahoot_Dockerfile.html").resolve().as_uri())
+    pg.pdf(path=str(OUT / "Quiz_Kahoot_Dockerfile.pdf"), format="A4", print_background=True)
+    b.close()
+(OUT / "Quiz_Kahoot_Dockerfile.html").unlink()
+print("pdf ok")
