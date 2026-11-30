@@ -1,0 +1,26 @@
+# =============================================================================
+#  Agendamento do backup do Gacha Quest com o cron
+#
+#  Formato de cada linha:
+#  ┌───────────── minuto        (0-59)
+#  │ ┌─────────── hora          (0-23)
+#  │ │ ┌───────── dia do mês    (1-31)
+#  │ │ │ ┌─────── mês           (1-12)
+#  │ │ │ │ ┌───── dia da semana (0-7, 0 e 7 = domingo)
+#  │ │ │ │ │
+#  * * * * *  comando
+#
+#  Editar a sua crontab:  crontab -e
+#  Ver a sua crontab:     crontab -l
+# =============================================================================
+#
+# TODO (equipe): copie a linha abaixo para a sua crontab (crontab -e), trocando:
+#   - os dois "?" pelo minuto e pela hora da MADRUGADA escolhidos pela equipe
+#     (ex.: 3h30 da manhã -> "30 3")
+#   - /CAMINHO/COMPLETO pelo resultado do comando "pwd" dentro da pasta do projeto
+#
+# ?  ?  *  *  *  /CAMINHO/COMPLETO/scripts/backup.sh >> /CAMINHO/COMPLETO/logs/backup.log 2>&1
+#
+# Para testar sem esperar a madrugada, use temporariamente "a cada 2 minutos"
+# e depois VOLTE para o horário da madrugada:
+# */2 *  *  *  *  /CAMINHO/COMPLETO/scripts/backup.sh >> /CAMINHO/COMPLETO/logs/backup.log 2>&1

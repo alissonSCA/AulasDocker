@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}Artistas{% endblock %}
+{% block conteudo %}
+<section class="destaque">
+  <h1>Siga quem você ouve no repeat</h1>
+  <p>Acompanhe artistas, álbuns e shows — e vote toda semana na música que não sai da sua cabeça.</p>
+  <div class="numeros">
+    {% for m in top %}<div><b>{{ forloop.counter }}º</b>{{ m.titulo }} · {{ m.artista.nome }}</div>{% empty %}<div>Ninguém votou nesta semana ({{ semana }}) ainda!</div>{% endfor %}
+  </div>
+</section>
+<form class="barra-busca" method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="Artista ou cidade/país">
+  <select name="genero"><option value="">Todos os gêneros</option>
+    {% for g in generos %}<option value="{{ g.id }}" {% if genero == g.id|stringformat:"s" %}selected{% endif %}>{{ g.emoji }} {{ g.nome }}</option>{% endfor %}
+  </select>
+  <button class="btn">Filtrar</button>
+  {% if user.is_authenticated %}<a class="btn btn-sec" href="{% url 'novo_artista' %}">+ Artista</a>{% endif %}
+</form>
+<div class="grade">
+  {% for a in artistas %}
+  <article class="card"><a class="cobre" href="{% url 'artista' a.pk %}">
+    {% include "musica/_foto.html" %}
+    <div class="card-corpo"><h3>{{ a.nome }}</h3>
+      <span class="etiqueta">{{ a.genero.emoji }} {{ a.genero.nome }}</span>
+      <div class="sutil">{{ a.origem }} · {{ a.fas }} fã(s)</div></div>
+  </a></article>
+  {% empty %}<p class="vazio">Nenhum artista encontrado.</p>{% endfor %}
+</div>
+{% if proximos %}<h2>Próximos shows</h2>
+{% for s in proximos %}<div class="painel"><b>{{ s.artista.nome }}</b> · {{ s.local }}, {{ s.cidade }} · {{ s.data|date:"d/m/Y H:i" }}</div>{% endfor %}{% endif %}
+{% endblock %}

@@ -1,0 +1,1 @@
+{% if p.imagem %}<img class="capa capa-quadrada" src="{{ p.imagem.url }}" alt="{{ p.nome }}">{% else %}<div class="capa capa-quadrada" style="background: linear-gradient(135deg, {{ p.tipo1.cor }}, {% if p.tipo2 %}{{ p.tipo2.cor }}{% else %}#ffffff{% endif %})"><span style="text-shadow:0 2px 6px rgba(0,0,0,.35)">#{{ p.numero|stringformat:"03d" }}</span></div>{% endif %}

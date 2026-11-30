@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Coleção{% endblock %}
+{% block estilo %}{% include "gacha/_estilo.html" %}{% endblock %}
+{% block conteudo %}
+<h1>Minha coleção <span class="sutil">({{ copias|length }}/{{ total }})</span></h1>
+<div class="painel"><b>Equipe ({{ equipe|length }}/{{ limite }})</b> · poder total <b>{{ poder }}</b>
+  <span class="sutil">— clique num herói para colocar ou tirar da equipe. Equipe com 3 elementos diferentes ganha +10% na Torre. Cópias repetidas dão +10% cada (até +60%).</span>
+  {% if equipe %}<a class="btn btn-peq" style="float:right" href="{% url 'torre' %}">🗼 Ir para a Torre</a>{% endif %}</div>
+<div class="grade">
+{% for c in copias %}
+  <form method="post">{% csrf_token %}<button name="copia" value="{{ c.pk }}" style="all:unset;cursor:pointer;display:block;width:100%">
+    {% include "gacha/_heroi.html" with p=c.personagem copias=c.quantidade em_equipe=c.na_equipe %}</button>
+    <div class="sutil" style="text-align:center">poder {{ c.poder }}{% if c.bonus %} (+{{ c.bonus }}%){% endif %}{% if c.na_equipe %} · <b style="color:#0f9d58">na equipe</b>{% endif %}</div></form>
+{% empty %}<p class="vazio">Coleção vazia. <a href="{% url 'inicio' %}">Faça sua primeira invocação!</a></p>{% endfor %}
+</div>
+{% endblock %}

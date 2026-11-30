@@ -1,0 +1,101 @@
+/* Visual comum aos projetos do Trabalho Final. As cores de cada tema
+   vêm das variáveis --cor1 e --cor2 definidas no base.html. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f5fb; color: #1d2333; line-height: 1.45; }
+a { color: var(--cor1); }
+code { background: #eceef6; padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+h1 { margin: .2em 0 .5em; font-size: 1.8rem; }
+h2 { margin: 1.4em 0 .6em; font-size: 1.3rem; }
+
+.topo { background: linear-gradient(110deg, var(--cor1), var(--cor2)); color: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+.topo-in { max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; gap: 22px;
+  align-items: center; flex-wrap: wrap; }
+.logo { color: #fff; text-decoration: none; font-weight: 800; font-size: 1.35rem; letter-spacing: .3px; }
+.logo-emoji { font-size: 1.5rem; }
+.menu { display: flex; gap: 16px; flex: 1; flex-wrap: wrap; }
+.menu a, .conta a { color: #fff; text-decoration: none; font-weight: 600; opacity: .92; }
+.menu a:hover, .conta a:hover { opacity: 1; text-decoration: underline; }
+.conta { display: flex; gap: 14px; align-items: center; }
+.ola { opacity: .9; }
+.inline { display: inline; margin: 0; }
+button.link { background: none; border: 0; color: #fff; font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+
+.conteudo { max-width: 1120px; margin: 0 auto; padding: 26px 20px 50px; }
+.rodape { text-align: center; color: #7a8196; font-size: .85rem; padding: 18px; }
+
+.btn { display: inline-block; background: var(--cor1); color: #fff; border: 0; border-radius: 8px;
+  padding: 9px 16px; font-weight: 700; text-decoration: none; cursor: pointer; font-size: .95rem; }
+.btn:hover { filter: brightness(1.08); }
+.btn-sec { background: #fff; color: var(--cor1); border: 2px solid var(--cor1); }
+.btn-peq { padding: 5px 11px; font-size: .85rem; }
+.topo .btn { background: #fff; color: var(--cor1); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+.grade-larga { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.card { background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(20,30,60,.08);
+  overflow: hidden; display: flex; flex-direction: column; transition: transform .15s; }
+.card:hover { transform: translateY(-3px); }
+.card a.cobre { color: inherit; text-decoration: none; display: flex; flex-direction: column; flex: 1; }
+.card-corpo { padding: 12px 14px 14px; flex: 1; }
+.card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.sutil { color: #6d7489; font-size: .9rem; }
+
+/* imagem ou "capa gerada" quando não há imagem enviada */
+.capa { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; display: flex; align-items: center;
+  justify-content: center; font-size: 2.6rem; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, var(--cor1), var(--cor2)); }
+.capa-quadrada { aspect-ratio: 1 / 1; }
+.capa-larga { aspect-ratio: 16 / 9; }
+
+.etiqueta { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 9px; border-radius: 20px;
+  background: #eceef6; color: #3a4157; margin: 2px 2px 0 0; }
+.etiqueta-cor { background: var(--cor1); color: #fff; }
+
+.painel { background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(20,30,60,.08); padding: 18px 20px; margin-bottom: 18px; }
+.duas-colunas { display: grid; grid-template-columns: 300px 1fr; gap: 26px; align-items: start; }
+@media (max-width: 760px) { .duas-colunas { grid-template-columns: 1fr; } }
+
+.barra-busca { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
+.barra-busca input[type=text], .barra-busca select { width: auto; flex: 1 1 180px; padding: 8px 10px;
+  border: 1px solid #ccd1e0; border-radius: 8px; font-size: .95rem; background: #fff; }
+.barra-busca input[type=text] { flex: 2 1 260px; }
+
+table.tabela { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 2px 10px rgba(20,30,60,.08); }
+.tabela th { background: var(--cor1); color: #fff; text-align: left; padding: 9px 12px; font-size: .9rem; }
+.tabela td { padding: 9px 12px; border-bottom: 1px solid #eceef6; }
+.tabela tr:nth-child(even) td { background: #fafbfe; }
+
+.caixa-form { max-width: 460px; margin: 10px auto; background: #fff; padding: 24px 28px; border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(20,30,60,.08); }
+.caixa-form-larga { max-width: 680px; }
+form p { margin: 0 0 14px; }
+form label { display: block; font-weight: 600; margin-bottom: 4px; }
+form input[type=text], form input[type=password], form input[type=number], form input[type=email],
+form input[type=date], form input[type=datetime-local], form select, form textarea {
+  width: 100%; padding: 8px 10px; border: 1px solid #ccd1e0; border-radius: 8px; font: inherit; }
+form textarea { min-height: 110px; }
+.helptext, form ul.errorlist { font-size: .82rem; color: #6d7489; }
+form ul.errorlist { color: #c0392b; padding-left: 18px; }
+
+.aviso { padding: 11px 15px; border-radius: 10px; margin-bottom: 16px; font-weight: 600; background: #e9f0ff; color: #23406e; }
+.aviso-success { background: #e3f7ea; color: #1d6b3a; }
+.aviso-error { background: #fdeaea; color: #8e2424; }
+.aviso-warning { background: #fff4e0; color: #8a5a00; }
+
+.progresso { height: 14px; background: #e3e6f0; border-radius: 10px; overflow: hidden; }
+.progresso > div { height: 100%; background: linear-gradient(90deg, var(--cor1), var(--cor2)); }
+
+.destaque { background: linear-gradient(110deg, var(--cor1), var(--cor2)); color: #fff; border-radius: 16px;
+  padding: 26px 28px; margin-bottom: 26px; }
+.destaque h1 { margin-top: 0; }
+.destaque p { margin: 0; opacity: .95; max-width: 720px; }
+.numeros { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
+.numeros div { background: rgba(255,255,255,.18); border-radius: 10px; padding: 8px 14px; font-weight: 700; }
+.numeros b { font-size: 1.3rem; display: block; }
+
+.estrelas { color: #f5a623; letter-spacing: 1px; }
+.vazio { text-align: center; color: #7a8196; padding: 40px 10px; }

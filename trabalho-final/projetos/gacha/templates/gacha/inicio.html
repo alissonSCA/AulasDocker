@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Invocar{% endblock %}
+{% block conteudo %}
+<section class="destaque">
+  <h1>🔮 Portal de invocação</h1>
+  <p>Gaste moedas para invocar heróis. 5★ são raríssimos — mas a cada {{ regras.PITY }} invocações sem 5★, um vem garantido.</p>
+  {% if j %}
+  <div class="numeros"><div><b>🪙 {{ j.moedas }}</b>moedas</div><div><b>{{ faltam_pity }}</b>até o 5★ garantido</div>
+    <div><b>{{ colecao }}/{{ total }}</b>heróis na coleção</div><div><b>{{ j.andar_maximo }}</b>andar da Torre</div></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+    <form method="post" action="{% url 'invocar' %}">{% csrf_token %}<button class="btn" style="background:#fff;color:var(--cor1)" name="vezes" value="1">Invocar 1x · 🪙 {{ regras.CUSTO }}</button></form>
+    <form method="post" action="{% url 'invocar' %}">{% csrf_token %}<button class="btn" style="background:#f5b400;color:#3a2600" name="vezes" value="10">Invocar 10x · 🪙 {% widthratio regras.CUSTO 1 10 %}</button></form>
+    <form method="post" action="{% url 'bonus' %}">{% csrf_token %}<button class="btn btn-sec" style="background:transparent;color:#fff;border-color:#fff" {% if not bonus_disponivel %}disabled{% endif %}>🎁 Bônus diário (+{{ regras.BONUS_DIARIO }})</button></form>
+  </div>
+  {% else %}<p style="margin-top:14px"><a class="btn" style="background:#fff;color:var(--cor1)" href="{% url 'cadastro' %}">Criar conta e ganhar 🪙 1600</a></p>{% endif %}
+</section>
+<h2>Últimos 5★ invocados na turma</h2>
+{% for i in ultimos5 %}<div class="painel">✨ <b>{{ i.jogador.usuario.username }}</b> invocou <b>{{ i.personagem.nome }}</b> <span class="sutil">· {{ i.criado_em|date:"d/m H:i" }}</span></div>
+{% empty %}<p class="sutil">Ninguém tirou um 5★ ainda. Será você?</p>{% endfor %}
+{% endblock %}

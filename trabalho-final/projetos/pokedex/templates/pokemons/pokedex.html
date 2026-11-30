@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}Pokédex{% endblock %}
+{% block conteudo %}
+<section class="destaque">
+  <h1>Monte o time dos sonhos</h1>
+  <p>Consulte a Pokédex, entenda as vantagens de tipo e desafie os times dos colegas.</p>
+  <div class="numeros"><div><b>{{ total }}</b>pokémons</div><div><b>{{ times }}</b>times</div><div><b>{{ batalhas }}</b>batalhas</div></div>
+</section>
+<form class="barra-busca" method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="Nome ou número">
+  <select name="tipo"><option value="">Todos os tipos</option>
+    {% for t in tipos %}<option value="{{ t.id }}" {% if tipo == t.id|stringformat:"s" %}selected{% endif %}>{{ t.nome }}</option>{% endfor %}
+  </select>
+  <select name="ordem">
+    <option value="numero">Número</option>
+    <option value="ataque" {% if ordem == "ataque" %}selected{% endif %}>Mais ataque</option>
+    <option value="defesa" {% if ordem == "defesa" %}selected{% endif %}>Mais defesa</option>
+    <option value="hp" {% if ordem == "hp" %}selected{% endif %}>Mais HP</option>
+    <option value="velocidade" {% if ordem == "velocidade" %}selected{% endif %}>Mais rápidos</option>
+  </select>
+  <button class="btn">Filtrar</button>
+  {% if user.is_authenticated %}<a class="btn btn-sec" href="{% url 'novo_pokemon' %}">+ Pokémon</a>{% endif %}
+</form>
+<div class="grade">
+  {% for p in pokemons %}
+  <article class="card"><a class="cobre" href="{% url 'detalhe' p.pk %}">
+    {% include "pokemons/_img.html" %}
+    <div class="card-corpo"><h3>{{ p.nome }}</h3>{% include "pokemons/_tipos.html" %}
+      <div class="sutil" style="margin-top:6px">⚔️ {{ p.ataque }} · 🛡️ {{ p.defesa }} · ❤️ {{ p.hp }} · 💨 {{ p.velocidade }}</div></div>
+  </a></article>
+  {% empty %}<p class="vazio">Nenhum pokémon encontrado.</p>{% endfor %}
+</div>
+{% endblock %}

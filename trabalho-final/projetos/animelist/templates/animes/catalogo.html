@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}Catálogo{% endblock %}
+{% block conteudo %}
+<section class="destaque">
+  <h1>Qual vai ser o próximo anime?</h1>
+  <p>Monte sua lista, dê nota de 1 a 10 e veja o que a turma mais curte assistir.</p>
+  <div class="numeros">
+    <div><b>{{ total_animes }}</b>animes no catálogo</div>
+    <div><b>{{ total_itens }}</b>entradas nas listas</div>
+  </div>
+</section>
+
+<form class="barra-busca" method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="Buscar título ou estúdio">
+  <select name="genero">
+    <option value="">Todos os gêneros</option>
+    {% for g in generos %}<option value="{{ g.id }}" {% if genero == g.id|stringformat:"s" %}selected{% endif %}>{{ g.nome }}</option>{% endfor %}
+  </select>
+  <select name="ordem">
+    <option value="titulo" {% if ordem == "titulo" %}selected{% endif %}>A–Z</option>
+    <option value="ano" {% if ordem == "ano" %}selected{% endif %}>Mais recentes</option>
+    <option value="nota" {% if ordem == "nota" %}selected{% endif %}>Maior nota</option>
+    <option value="fas" {% if ordem == "fas" %}selected{% endif %}>Mais populares</option>
+  </select>
+  <button class="btn">Filtrar</button>
+</form>
+
+<div class="grade">
+  {% for anime in animes %}
+  <article class="card"><a class="cobre" href="{% url 'detalhe' anime.pk %}">
+    {% include "animes/_capa.html" %}
+    <div class="card-corpo">
+      <h3>{{ anime.titulo }}</h3>
+      <div class="sutil">{{ anime.ano }} · {{ anime.estudio }}</div>
+      <div>{% if anime.media_nota %}<span class="estrelas">★</span> {{ anime.media_nota|floatformat:1 }}{% else %}<span class="sutil">sem notas</span>{% endif %}
+        · <span class="sutil">{{ anime.fas }} na lista</span></div>
+      {% for g in anime.generos.all|slice:":3" %}<span class="etiqueta">{{ g.nome }}</span>{% endfor %}
+    </div>
+  </a></article>
+  {% empty %}
+  <p class="vazio">Nenhum anime encontrado.</p>
+  {% endfor %}
+</div>
+{% endblock %}

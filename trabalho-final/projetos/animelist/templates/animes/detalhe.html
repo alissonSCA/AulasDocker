@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}{{ anime.titulo }}{% endblock %}
+{% block conteudo %}
+<div class="duas-colunas">
+  <div>
+    {% include "animes/_capa.html" %}
+    <div class="painel" style="margin-top:14px">
+      <div><b>Nota da turma:</b> {% if media %}<span class="estrelas">★</span> {{ media|floatformat:1 }}/10{% else %}sem notas ainda{% endif %}</div>
+      {% for rotulo, n in contagem %}<div class="sutil">{{ rotulo }}: <b>{{ n }}</b></div>{% endfor %}
+    </div>
+  </div>
+  <div>
+    <h1>{{ anime.titulo }}</h1>
+    {% if anime.titulo_original %}<div class="sutil">{{ anime.titulo_original }}</div>{% endif %}
+    <p>{% for g in anime.generos.all %}<span class="etiqueta etiqueta-cor">{{ g.nome }}</span>{% endfor %}</p>
+    <p><b>Estreia:</b> {{ anime.ano }} · <b>Estúdio:</b> {{ anime.estudio }} · <b>Episódios:</b> {{ anime.episodios }} · {{ anime.get_exibicao_display }}</p>
+    <p>{{ anime.sinopse|linebreaksbr }}</p>
+
+    <div class="painel">
+      <h2 style="margin-top:0">Na minha lista</h2>
+      {% if user.is_authenticated %}
+      <form method="post">{% csrf_token %}{{ form_lista.as_p }}
+        <button class="btn" name="salvar_lista">{% if item %}Atualizar{% else %}Adicionar à lista{% endif %}</button>
+      </form>
+      {% else %}<p><a href="{% url 'login' %}?next={{ request.path }}">Entre</a> para adicionar à sua lista.</p>{% endif %}
+    </div>
+
+    <h2>Resenhas ({{ resenhas|length }})</h2>
+    {% if user.is_authenticated %}
+    <div class="painel"><form method="post">{% csrf_token %}{{ form_resenha.as_p }}<button class="btn" name="salvar_resenha">Publicar</button></form></div>
+    {% endif %}
+    {% for r in resenhas %}
+      <div class="painel"><b>{{ r.usuario.username }}</b> <span class="sutil">· {{ r.criado_em|date:"d/m/Y H:i" }}</span><p>{{ r.texto|linebreaksbr }}</p></div>
+    {% empty %}<p class="sutil">Ninguém escreveu ainda. Seja o primeiro!</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

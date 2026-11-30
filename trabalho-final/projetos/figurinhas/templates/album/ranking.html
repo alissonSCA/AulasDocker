@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block titulo %}Ranking{% endblock %}
+{% block conteudo %}
+<h1>🏆 Colecionadores</h1>
+<table class="tabela"><tr><th>#</th><th>Colecionador(a)</th><th>Diferentes</th><th>Total (com repetidas)</th><th>Álbum completo</th></tr>
+{% for u, dif, tot, pct in linhas %}<tr><td>{{ forloop.counter }}</td><td>{{ u.username }}</td><td>{{ dif }}</td><td>{{ tot }}</td><td style="min-width:180px"><div class="progresso"><div style="width:{{ pct }}%"></div></div> {{ pct }}%</td></tr>
+{% empty %}<tr><td colspan="5">Ninguém abriu pacotinhos ainda.</td></tr>{% endfor %}</table>
+{% endblock %}

@@ -45,8 +45,13 @@ O repositório é estruturado em pastas semanais sequenciais (`semana-01` a `sem
 |---|---|:---:|
 | [`semana-17-multi-stage-e-seguranca/`](semana-17-multi-stage-e-seguranca) | 📝 **AP2** · Multi-stage builds e hardening (usuário non-root, tags fixas, `scratch`). | `Slides_Semana_17_MultiStage_Seguranca.pdf`<br>`exemplos/` |
 | [`semana-18-registries-e-distribuicao/`](semana-18-registries-e-distribuicao) | Tags, Docker Hub e registry privado (`registry:2`) + Kahoot 03. | `Slides_Semana_18_Registries_Distribuicao.pdf`<br>`lab-registry/` |
-| [`semana-19-troubleshooting-e-projeto/`](semana-19-troubleshooting-e-projeto) | Troubleshooting ("Caça ao Bug", 6 defeitos) + 🎤 **Projeto Integrador** (especificação com testes de verificação e rubrica). | `Slides_Semana_19_Troubleshooting_Projeto.pdf`<br>`projeto-integrador/` |
+| [`semana-19-troubleshooting-e-projeto/`](semana-19-troubleshooting-e-projeto) | Troubleshooting ("Caça ao Bug", 6 defeitos) + lançamento do 🎤 **Trabalho Final**. | `Slides_Semana_19_Troubleshooting_Projeto.pdf` |
 | [`semana-20-avaliacao-final-e-fechamento/`](semana-20-avaliacao-final-e-fechamento) | 📝 **Avaliação Final AP3 (Provas A/B e Gabarito)** + encerramento. | `Slides_Semana_20_Avaliacao_Final.pdf`<br>`provas/Prova_Final_A.md` (e B) |
+
+### 🎤 Trabalho Final
+| Pasta | Conteúdo & Objetivos | Slides / Material |
+|---|---|:---:|
+| [`trabalho-final/`](trabalho-final) | **Equipes de 2 a 4, até 11/12/2026.** Cinco sistemas Django prontos (AnimeList, Pokédex & Times, Fã-clube Musical, Álbum de Figurinhas, Gacha Quest) para implantar com Docker (app e PostgreSQL em containers separados, numa rede própria), com **backup completo agendado no crontab de madrugada**, **cópia no Google Drive (rclone)** e **restore completo**. Guias, rubrica e roteiro da apresentação. | `Slides_Trabalho_Final.pdf`<br>`projetos/` |
 
 Cronograma detalhado das 30 h finais: [`PLANO_CRONOGRAMA_30H.md`](PLANO_CRONOGRAMA_30H.md). Os materiais dos módulos 3 (a partir de `semana-13`), 4 e 5 não dependem de datas: cada pasta traz as atividades com o resultado esperado de cada passo.
 

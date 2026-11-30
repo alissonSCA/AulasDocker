@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}{{ time.nome }}{% endblock %}
+{% block conteudo %}
+<h1>{{ time.nome }}</h1>
+<p class="sutil">Treinador(a): <b>{{ time.treinador.username }}</b> · {{ time.vitorias }} vitória(s) · {{ time.derrotas }} derrota(s)</p>
+<div class="grade">
+{% for m in membros %}{% with p=m.pokemon %}
+  <article class="card">{% include "pokemons/_img.html" %}
+    <div class="card-corpo"><h3>{{ m }}</h3>{% if m.apelido %}<div class="sutil">{{ p.nome }}</div>{% endif %}{% include "pokemons/_tipos.html" %}
+    {% if dono %}<form method="post" style="margin-top:8px">{% csrf_token %}<button class="btn btn-peq btn-sec" name="remover" value="{{ m.pk }}">Remover</button></form>{% endif %}</div>
+  </article>
+{% endwith %}{% empty %}<p class="vazio">Time vazio.</p>{% endfor %}
+</div>
+{% if dono and membros|length < limite %}
+<div class="painel" style="margin-top:20px"><h2 style="margin-top:0">Adicionar pokémon ({{ membros|length }}/{{ limite }})</h2>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Adicionar</button></form></div>
+{% endif %}
+<h2>Últimas batalhas</h2>
+{% for b in batalhas %}<div><a href="{% url 'resultado' b.pk %}">{{ b }}</a> — vencedor: <b>{{ b.vencedor.nome }}</b> ({{ b.pontos_a }} x {{ b.pontos_b }})</div>
+{% empty %}<p class="sutil">Nenhuma batalha ainda.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,40 @@
+{% load static %}<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Pokédex & Times{% endblock %} · Pokédex & Times</title>
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <style>:root { --cor1: #e3350d; --cor2: #f2a900; }</style>
+  {% block estilo %}{% endblock %}
+</head>
+<body>
+<header class="topo">
+  <div class="topo-in">
+    <a class="logo" href="/"><span class="logo-emoji">⚡</span> Pokédex & Times</a>
+    <nav class="menu">
+      {% include "nav.html" %}
+    </nav>
+    <div class="conta">
+      {% if user.is_authenticated %}
+        <span class="ola">Olá, <b>{{ user.username }}</b></span>
+        {% if user.is_staff %}<a href="/admin/">Admin</a>{% endif %}
+        <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="link">Sair</button></form>
+      {% else %}
+        <a href="{% url 'login' %}">Entrar</a>
+        <a class="btn btn-peq" href="{% url 'cadastro' %}">Criar conta</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<main class="conteudo">
+  {% for m in messages %}<div class="aviso aviso-{{ m.tags }}">{{ m }}</div>{% endfor %}
+  {% block conteudo %}{% endblock %}
+</main>
+
+<footer class="rodape">
+  Pokédex & Times · Trabalho Final de Docker &amp; Linux · rodando em <code>{{ request.get_host }}</code>
+</footer>
+</body>
+</html>

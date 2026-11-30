@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Minhas trocas{% endblock %}
+{% block conteudo %}
+<h1>Minhas trocas</h1>
+<h2>Propostas recebidas</h2>
+<table class="tabela"><tr><th>De</th><th>Você recebe</th><th>Você dá</th><th>Status</th><th></th></tr>
+{% for t in recebidas %}<tr><td>{{ t.ofertante.username }}</td><td>{{ t.oferece }}</td><td>{{ t.pede }}</td><td>{{ t.get_status_display }}</td>
+  <td>{% if t.status == "pendente" %}<form method="post" class="inline">{% csrf_token %}<input type="hidden" name="troca" value="{{ t.pk }}">
+    <button class="btn btn-peq" name="acao" value="aceitar">Aceitar</button> <button class="btn btn-peq btn-sec" name="acao" value="recusar">Recusar</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5">Nenhuma proposta.</td></tr>{% endfor %}</table>
+<h2>Propostas que eu fiz</h2>
+<table class="tabela"><tr><th>Para</th><th>Eu dou</th><th>Eu recebo</th><th>Status</th><th></th></tr>
+{% for t in feitas %}<tr><td>{{ t.destinatario.username }}</td><td>{{ t.oferece }}</td><td>{{ t.pede }}</td><td>{{ t.get_status_display }}</td>
+  <td>{% if t.status == "pendente" %}<form method="post" class="inline">{% csrf_token %}<input type="hidden" name="troca" value="{{ t.pk }}"><button class="btn btn-peq btn-sec" name="acao" value="cancelar">Cancelar</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5">Nenhuma proposta.</td></tr>{% endfor %}</table>
+{% endblock %}

@@ -1,0 +1,5 @@
+<a href="{% url 'pokedex' %}">Pokédex</a>
+<a href="{% url 'tabela' %}">Tipos</a>
+<a href="{% url 'ranking' %}">Ranking</a>
+{% if user.is_authenticated %}<a href="{% url 'meus_times' %}">Meus times</a>
+<a href="{% url 'batalhar' %}">⚔️ Batalhar</a>{% endif %}

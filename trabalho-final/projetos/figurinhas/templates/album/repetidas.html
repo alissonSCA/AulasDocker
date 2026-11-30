@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Repetidas{% endblock %}
+{% block estilo %}{% include "album/_estilo.html" %}{% endblock %}
+{% block conteudo %}
+<h1>Minhas repetidas</h1>
+<p class="sutil">Use as repetidas no <a href="{% url 'mercado' %}">mercado de trocas</a>.</p>
+<div class="figs">
+{% for p in minhas %}{% include "album/_fig.html" with f=p.figurinha qtd=p.quantidade falta=False %}{% empty %}<p class="vazio">Nenhuma repetida ainda. Abra mais pacotinhos!</p>{% endfor %}
+</div>
+{% endblock %}
