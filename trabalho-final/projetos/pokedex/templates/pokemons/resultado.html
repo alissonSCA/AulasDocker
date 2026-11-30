@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Resultado{% endblock %}
+{% block conteudo %}
+<section class="destaque"><h1>🏆 {{ b.vencedor.nome }} venceu!</h1>
+  <p>{{ b.time_a.nome }} <b>{{ b.pontos_a }}</b> x <b>{{ b.pontos_b }}</b> {{ b.time_b.nome }} · {{ b.criado_em|date:"d/m/Y H:i" }}</p></section>
+<div class="painel"><h2 style="margin-top:0">Duelo a duelo</h2>
+{% for l in linhas %}<p style="margin:6px 0">{{ l }}</p>{% endfor %}</div>
+<p><a class="btn" href="{% url 'batalhar' %}">Nova batalha</a> <a class="btn btn-sec" href="{% url 'ranking' %}">Ver ranking</a></p>
+{% endblock %}

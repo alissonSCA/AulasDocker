@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}{{ a.nome }}{% endblock %}
+{% block conteudo %}
+<div class="duas-colunas">
+  <div>{% include "musica/_foto.html" %}
+    <div class="painel" style="margin-top:14px;text-align:center"><b style="font-size:1.4rem">{{ fas }}</b><div class="sutil">fã(s) no clube</div>
+      <form method="post" style="margin-top:10px">{% csrf_token %}<button class="btn {% if segue %}btn-sec{% endif %}">{% if segue %}✓ Seguindo{% else %}+ Seguir{% endif %}</button></form></div>
+  </div>
+  <div>
+    <h1>{{ a.nome }}</h1>
+    <p><span class="etiqueta etiqueta-cor">{{ a.genero.emoji }} {{ a.genero.nome }}</span> <span class="sutil">{{ a.origem }}</span></p>
+    <p>{{ a.bio|linebreaksbr }}</p>
+    <h2>Discografia</h2>
+    {% for al in albuns %}
+      <div class="painel" style="display:flex;gap:16px">
+        <div style="width:110px;flex:none">{% if al.capa %}<img class="capa capa-quadrada" src="{{ al.capa.url }}" alt="">{% else %}<div class="capa capa-quadrada" style="font-size:1.6rem">💿</div>{% endif %}</div>
+        <div><b>{{ al.titulo }}</b> <span class="sutil">({{ al.ano }})</span>
+          <ol style="margin:6px 0 0;padding-left:20px">{% for m in al.musicas.all %}<li>{{ m.titulo }}</li>{% endfor %}</ol></div>
+      </div>
+    {% empty %}<p class="sutil">Nenhum álbum cadastrado.</p>{% endfor %}
+    {% if singles %}<div class="painel"><b>Singles:</b> {% for m in singles %}<span class="etiqueta">{{ m.titulo }}</span>{% endfor %}</div>{% endif %}
+    {% if user.is_authenticated %}<p><a class="btn btn-peq btn-sec" href="{% url 'novo_album' %}">+ Álbum</a> <a class="btn btn-peq btn-sec" href="{% url 'nova_musica' %}">+ Música</a> <a class="btn btn-peq btn-sec" href="{% url 'novo_show' %}">+ Show</a></p>{% endif %}
+    <h2>Próximos shows</h2>
+    {% for s in shows %}<div class="painel">📍 {{ s.local }}, {{ s.cidade }} · {{ s.data|date:"d/m/Y H:i" }}</div>{% empty %}<p class="sutil">Nenhum show na agenda.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

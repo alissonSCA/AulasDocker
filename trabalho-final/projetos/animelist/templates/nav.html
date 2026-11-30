@@ -1,0 +1,4 @@
+<a href="{% url 'catalogo' %}">Catálogo</a>
+<a href="{% url 'ranking' %}">Ranking</a>
+{% if user.is_authenticated %}<a href="{% url 'minha_lista' %}">Minha lista</a>
+<a href="{% url 'novo_anime' %}">+ Anime</a>{% endif %}

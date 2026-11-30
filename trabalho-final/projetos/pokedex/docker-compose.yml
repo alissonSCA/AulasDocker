@@ -1,0 +1,55 @@
+# Pokédex & Times — ambiente completo: aplicação (web) + banco (db) numa rede própria
+#
+# Subir:   docker compose up -d --build
+# Ver:     docker compose ps   /   docker compose logs -f web
+# Parar:   docker compose down          (os dados ficam nos volumes)
+# CUIDADO: docker compose down -v       (apaga os volumes = apaga os dados!)
+
+name: pokedex
+
+services:
+  web:
+    build: .
+    image: pokedex-web:1.0
+    env_file: .env
+    environment:
+      DB_HOST: db                      # o nome do serviço do banco É o endereço dele na rede
+    ports:
+      - "${WEB_PORT:-8002}:8000"   # só a aplicação é publicada no computador
+    volumes:
+      - media:/app/media               # imagens enviadas pelos usuários
+    depends_on:
+      db:
+        condition: service_healthy     # só sobe quando o banco estiver pronto
+    networks:
+      - pokedex-net
+    # TODO (equipe): o backup roda de madrugada. Se o computador reiniciar,
+    # os containers precisam voltar sozinhos. Descomente a linha abaixo
+    # (e a do serviço db) e explique na apresentação o que ela faz.
+    # restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    env_file: .env                     # usa POSTGRES_DB, POSTGRES_USER e POSTGRES_PASSWORD
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - pokedex-net
+    # Repare: o banco NÃO tem "ports". Ninguém de fora do Docker chega nele.
+    # restart: unless-stopped
+
+volumes:
+  pgdata:
+    name: pokedex_pgdata              # nome fixo: o backup.sh usa esses nomes
+  media:
+    name: pokedex_media
+
+networks:
+  pokedex-net:
+    name: pokedex-net
+    driver: bridge

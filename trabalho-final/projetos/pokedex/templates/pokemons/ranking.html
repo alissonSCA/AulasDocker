@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Ranking{% endblock %}
+{% block conteudo %}
+<h1>🏆 Ranking de times</h1>
+<table class="tabela"><tr><th>#</th><th>Time</th><th>Treinador(a)</th><th>Vitórias</th><th>Derrotas</th></tr>
+{% for t in times %}<tr><td>{{ forloop.counter }}</td><td><a href="{% url 'time' t.pk %}">{{ t.nome }}</a></td><td>{{ t.treinador.username }}</td><td>{{ t.vitorias }}</td><td>{{ t.derrotas }}</td></tr>
+{% empty %}<tr><td colspan="5">Nenhuma batalha ainda.</td></tr>{% endfor %}</table>
+<h2>Batalhas recentes</h2>
+{% for b in recentes %}<div><a href="{% url 'resultado' b.pk %}">{{ b }}</a> — {{ b.vencedor.nome }} ({{ b.pontos_a }} x {{ b.pontos_b }})</div>{% empty %}<p class="sutil">Nenhuma ainda.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Ranking{% endblock %}
+{% block conteudo %}
+<h1>🏆 Ranking do fã-clube</h1>
+<div class="grade grade-larga">
+  <div class="painel"><h2 style="margin-top:0">Artistas com mais fãs</h2>
+    <table class="tabela"><tr><th>#</th><th>Artista</th><th>Fãs</th></tr>
+    {% for a in artistas %}<tr><td>{{ forloop.counter }}</td><td><a href="{% url 'artista' a.pk %}">{{ a.nome }}</a></td><td>{{ a.fas }}</td></tr>{% endfor %}</table></div>
+  <div class="painel"><h2 style="margin-top:0">Campeãs de cada semana</h2>
+    <table class="tabela"><tr><th>Semana</th><th>Música</th><th>Votos</th></tr>
+    {% for c in campeas %}<tr><td>{{ c.semana }}</td><td>{{ c.musica__titulo }} <span class="sutil">· {{ c.musica__artista__nome }}</span></td><td>{{ c.n }}</td></tr>
+    {% empty %}<tr><td colspan="3">Nenhuma votação ainda.</td></tr>{% endfor %}</table></div>
+</div>
+{% endblock %}

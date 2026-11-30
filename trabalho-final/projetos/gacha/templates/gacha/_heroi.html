@@ -1,0 +1,7 @@
+<div class="heroi e{{ p.estrelas }}{% if em_equipe %} equipe{% endif %}">
+  {% if novo %}<span class="selo">NOVO!</span>{% endif %}{% if copias and copias > 1 %}<span class="selo selo-dir">x{{ copias }}</span>{% endif %}
+  <div class="arte">{% if p.imagem %}<img src="{{ p.imagem.url }}" alt="{{ p.nome }}">{% else %}{{ p.iniciais }}{% endif %}</div>
+  <div class="info"><div class="est">{{ p.get_estrelas_display }}</div><div class="nome">{{ p.nome }}</div>
+    <div class="sutil">{{ p.get_classe_display }} · {{ p.emoji_elemento }}</div>
+    <div class="sutil">⚔️ {{ p.ataque }} · 🛡️ {{ p.defesa }} · ❤️ {{ p.hp }}</div></div>
+</div>

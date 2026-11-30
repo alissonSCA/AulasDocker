@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block titulo %}Batalhar{% endblock %}
+{% block conteudo %}
+<div class="caixa-form"><h1>⚔️ Batalha</h1>
+<p class="sutil">Os pokémons se enfrentam em ordem. Vantagem de tipo multiplica o ataque!</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Batalhar!</button></form></div>
+{% endblock %}

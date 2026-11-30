@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Música da semana{% endblock %}
+{% block conteudo %}
+<h1>🗳️ Música da semana <span class="sutil">({{ semana }})</span></h1>
+<div class="duas-colunas" style="grid-template-columns:1fr 360px">
+  <div>
+    {% if meu %}<div class="aviso aviso-success">Seu voto nesta semana: <b>{{ meu.musica.titulo }}</b> — {{ meu.musica.artista.nome }}. Votar de novo troca o voto.</div>{% endif %}
+    <form class="barra-busca" method="get"><input type="text" name="q" value="{{ q }}" placeholder="Buscar música ou artista"><button class="btn">Buscar</button></form>
+    <table class="tabela"><tr><th>Música</th><th>Artista</th><th></th></tr>
+    {% for m in musicas %}<tr><td>{{ m.titulo }}{% if m.album %} <span class="sutil">· {{ m.album.titulo }}</span>{% endif %}</td><td>{{ m.artista.nome }}</td>
+      <td><form method="post">{% csrf_token %}<button class="btn btn-peq" name="musica" value="{{ m.pk }}" {% if meu.musica_id == m.pk %}disabled{% endif %}>Votar</button></form></td></tr>{% endfor %}
+    </table>
+  </div>
+  <div class="painel"><h2 style="margin-top:0">Parcial da semana</h2>
+    {% for m in top %}<div style="margin:8px 0"><b>{{ forloop.counter }}º</b> {{ m.titulo }} <span class="sutil">· {{ m.artista.nome }}</span> — <b>{{ m.n }}</b> voto(s)</div>
+    {% empty %}<p class="sutil">Nenhum voto ainda.</p>{% endfor %}</div>
+</div>
+{% endblock %}

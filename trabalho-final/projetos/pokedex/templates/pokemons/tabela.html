@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Tabela de tipos{% endblock %}
+{% block conteudo %}
+<h1>Tabela de tipos</h1>
+<p class="sutil">Linha = tipo do ataque · Coluna = tipo de quem defende · <b>2</b> = super efetivo · <b>½</b> = pouco efetivo · <b>0</b> = não afeta · vazio = normal (1x)</p>
+<div style="overflow-x:auto">
+<table class="tabela" style="font-size:.78rem;text-align:center">
+  <tr><th>ATQ \ DEF</th>{% for nome, cor in tipos %}<th style="background:{{ cor }};writing-mode:vertical-rl;padding:8px 3px">{{ nome }}</th>{% endfor %}</tr>
+  {% for nome, cor, celulas in linhas %}
+  <tr><td style="background:{{ cor }};color:#fff;font-weight:700;text-align:left">{{ nome }}</td>
+    {% for c in celulas %}<td style="{% if c == '2' %}background:#c8f0d2;font-weight:800{% elif c == '½' %}background:#fde2c8{% elif c == '0' %}background:#3a3a3a;color:#fff{% endif %}">{{ c }}</td>{% endfor %}</tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

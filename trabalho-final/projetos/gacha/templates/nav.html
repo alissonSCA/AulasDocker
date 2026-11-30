@@ -1,0 +1,6 @@
+<a href="{% url 'inicio' %}">Invocar</a>
+{% if user.is_authenticated %}<a href="{% url 'colecao' %}">Coleção &amp; equipe</a>
+<a href="{% url 'torre' %}">🗼 Torre</a>
+<a href="{% url 'historico' %}">Histórico</a>{% endif %}
+<a href="{% url 'catalogo' %}">Personagens</a>
+<a href="{% url 'ranking' %}">Ranking</a>

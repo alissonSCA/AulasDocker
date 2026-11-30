@@ -1,0 +1,6 @@
+<div class="fig {{ f.raridade }}{% if falta %} falta{% endif %}">
+  {% if qtd > 1 %}<span class="qtd">x{{ qtd }}</span>{% endif %}{% if novo %}<span class="novo">NOVA!</span>{% endif %}
+  <div class="arte">{% if f.imagem and not falta %}<img src="{{ f.imagem.url }}" alt="{{ f.nome }}">{% else %}{{ f.numero|stringformat:"02d" }}{% endif %}</div>
+  <div class="nome">{% if falta %}#{{ f.numero|stringformat:"02d" }}{% else %}{{ f.nome }}{% endif %}</div>
+  <div class="grupo">{% if falta %}{{ f.get_raridade_display }}{% else %}{{ f.grupo }}{% endif %}</div>
+</div>

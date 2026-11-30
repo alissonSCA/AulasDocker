@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Resultado{% endblock %}
+{% block estilo %}{% include "gacha/_estilo.html" %}{% endblock %}
+{% block conteudo %}
+<h1>{% if melhor == 5 %}🌟 LENDÁRIO!{% elif melhor == 4 %}💜 Nada mal!{% else %}Invocação concluída{% endif %}</h1>
+<p class="sutil">Moedas restantes: 🪙 {{ j.moedas }} · {{ j.pity }} invocação(ões) desde o último 5★</p>
+<div class="grade">{% for p, novo in resultado %}{% include "gacha/_heroi.html" %}{% endfor %}</div>
+<p style="margin-top:20px"><a class="btn" href="{% url 'inicio' %}">Invocar de novo</a> <a class="btn btn-sec" href="{% url 'colecao' %}">Ver coleção</a></p>
+{% endblock %}

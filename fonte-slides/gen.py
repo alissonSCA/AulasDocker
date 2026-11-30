@@ -122,6 +122,29 @@ td:first-child { font-weight: 700; }
 .olist li { counter-increment: s; position: relative; padding-left: 38px; font-size: 15px; line-height: 1.33; min-height: 26px; }
 .olist li::before { content: counter(s); position: absolute; left: 0; top: -1px; width: 26px; height: 26px; border-radius: 50%;
   background: var(--orange); color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+
+/* figuras (SVG) */
+.fig { margin-top: 16px; }
+.fig svg { display: block; width: 100%; height: auto; }
+.figrow { display: flex; gap: 22px; align-items: center; margin-top: 16px; }
+.figrow .fig { margin-top: 0; flex: 1; min-width: 0; }
+.slide.figs { display: flex; flex-direction: column; }
+.figs .figwrap { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding-bottom: 8px; }
+.figs .figwrap > .fig:first-child, .figs .figwrap > .figrow:first-child { margin-top: 8px; }
+.side.below { flex: none; flex-direction: row; gap: 12px; margin-top: 14px; }
+.side.below .s { flex: 1; }
+/* anatomia de comando */
+.cmd { margin-top: 16px; background: var(--term); border: 1px solid #22364b; border-radius: 9px; padding: 13px 18px 12px;
+  font-family: "Liberation Mono", monospace; font-size: 19px; color: #fff; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.cmd .dl { color: var(--orange); font-weight: 700; }
+.cmd span.t { border-bottom: 4px solid var(--c); padding-bottom: 3px; white-space: nowrap; }
+.parts { display: grid; gap: 10px; margin-top: 12px; }
+.part { background: var(--card); border-radius: 8px; border-top: 4px solid var(--c); padding: 8px 12px 9px; font-size: 14px; line-height: 1.3; }
+.part .t { font-family: "Liberation Mono", monospace; font-weight: 700; font-size: 14px; color: var(--ct); display: block; margin-bottom: 3px; }
+.anat-out { margin-top: 12px; }
+.anat-out .term pre { font-size: 12px; line-height: 1.42; padding: 8px 12px 9px; }
+.anat-out .side .s { font-size: 13.5px; padding-top: 7px; padding-bottom: 7px; }
+.anat-out .side .s::before { top: 10px; }
 """
 
 
@@ -231,6 +254,43 @@ class Deck:
         if note:
             inner += f'<div class="note">{md(note)}</div>'
         self._add(inner, dark)
+
+    def figure(self, kicker, title, svg, intro=None, side=None, note=None, dark=False, pill=None, below=None):
+        """Slide com uma ilustração SVG (texto pronto). `side` = tópicos ao lado; `below` = tópicos embaixo."""
+        tops = lambda xs, cls: f'<div class="{cls}">' + "".join(f'<div class="s">{md(x)}</div>' for x in xs) + "</div>"
+        if side:
+            body = f'<div class="figrow"><div class="fig">{svg}</div>{tops(side, "side")}</div>'
+        else:
+            body = f'<div class="fig">{svg}</div>'
+        if below:
+            body += tops(below, "side below")
+        if note:
+            body += f'<div class="note">{md(note)}</div>'
+        self._add(self.head(kicker, title, intro, pill) + f'<div class="figwrap">{body}</div>', dark, "figs")
+
+    ANAT = [("#f07c2b", "#b4530e"), ("#2b7fb5", "#1d5f8c"), ("#1f9d55", "#167542"),
+            ("#9a6bd6", "#6a3fa8"), ("#e0558f", "#a82c5e"), ("#19a3a5", "#0e6f71")]
+
+    def anatomy(self, kicker, title, parts, intro=None, out=None, side=None, note=None, cols=None, pill=None,
+                otitle="o que aparece na tela"):
+        """Comando 'desmontado': parts = [(pedaço, explicação)]; out = linhas de terminal; side = tópicos."""
+        cmd, cards = '<span class="dl">$</span>', ""
+        for i, (tok, exp) in enumerate(parts):
+            c, ct = self.ANAT[i % len(self.ANAT)]
+            cmd += f'<span class="t" style="--c:{c}">{html.escape(tok)}</span>'
+            cards += f'<div class="part" style="--c:{c};--ct:{ct}"><span class="t">{html.escape(tok)}</span>{md(exp)}</div>'
+        n = cols or (len(parts) if len(parts) <= 4 else 3)
+        inner = (self.head(kicker, title, intro, pill) + f'<div class="cmd">{cmd}</div>'
+                 f'<div class="parts" style="grid-template-columns:repeat({n},1fr)">{cards}</div>')
+        if out or side:
+            sd = ""
+            if side:
+                sd = '<div class="side">' + "".join(f'<div class="s">{md(s)}</div>' for s in side) + "</div>"
+            tb = f'<div style="flex:1;min-width:0">{block(out, otitle)}</div>' if out else ""
+            inner += f'<div class="row anat-out">{tb}{sd}</div>'
+        if note:
+            inner += f'<div class="note">{md(note)}</div>'
+        self._add(inner)
 
     def quiz(self, title, question, a, b):
         inner = (self.head("Pense antes de ver", title, question) +

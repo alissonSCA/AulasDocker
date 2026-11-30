@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Torre{% endblock %}
+{% block conteudo %}
+<h1>🗼 Torre dos desafios</h1>
+{% if r %}
+<section class="destaque" style="{% if not r.venceu %}background:linear-gradient(110deg,#7a1d2e,#3b0b14){% endif %}">
+  <h1>{% if r.venceu %}Andar {{ r.andar }} conquistado! +🪙 {{ r.premio }}{% else %}Derrota no andar {{ r.andar }}{% endif %}</h1>
+  <p>Sua equipe: <b>{{ r.poder }}</b> de poder (sinergia +{{ r.sinergia }}%, sorte {{ r.sorte }}%) · Inimigo: <b>{{ r.inimigo }}</b></p>
+</section>{% endif %}
+<div class="duas-colunas" style="grid-template-columns:1fr 320px">
+  <div>{% for n, inimigo, premio, ok in andares %}
+    <div class="painel" style="{% if ok %}opacity:.6{% endif %}"><b>Andar {{ n }}</b> · inimigo com poder {{ inimigo }} · prêmio 🪙 {{ premio }} {% if ok %}✅{% endif %}</div>{% endfor %}</div>
+  <div class="painel"><p>Andar atual: <b>{{ j.andar_maximo }}</b></p><p>Poder da equipe (sem sorte): <b>{{ poder }}</b></p>
+    <form method="post">{% csrf_token %}<button class="btn">Desafiar andar {{ j.andar_maximo|add:1 }}</button></form>
+    <p class="sutil">A sorte varia entre -15% e +15% em cada tentativa.</p></div>
+</div>
+{% endblock %}

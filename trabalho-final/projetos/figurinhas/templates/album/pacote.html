@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Pacotinho{% endblock %}
+{% block estilo %}{% include "album/_estilo.html" %}{% endblock %}
+{% block conteudo %}
+<h1>🎁 Seu pacotinho!</h1>
+<div class="figs">
+{% for f, novo in resultado %}{% include "album/_fig.html" with qtd=0 falta=False %}{% endfor %}
+</div>
+<p style="margin-top:20px">Ainda pode abrir <b>{{ restantes }}</b> hoje.
+  {% if restantes %}<form method="post" action="{% url 'abrir_pacote' %}" class="inline">{% csrf_token %}<button class="btn">Abrir outro</button></form>{% endif %}
+  <a class="btn btn-sec" href="{% url 'inicio' %}">Ver coleções</a></p>
+{% endblock %}

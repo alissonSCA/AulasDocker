@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Coleções{% endblock %}
+{% block conteudo %}
+<section class="destaque">
+  <h1>Bora completar o álbum?</h1>
+  <p>Abra até 3 pacotinhos por dia, junte as repetidas e troque com a turma. As brilhantes e lendárias são raras!</p>
+  {% if user.is_authenticated %}
+  <div class="numeros"><div><b>{{ restantes }}</b>pacotinho(s) hoje</div><div><b>{{ trocas_pendentes }}</b>proposta(s) para você</div><div><b>{{ total_trocas }}</b>trocas feitas na turma</div></div>
+  <form method="post" action="{% url 'abrir_pacote' %}" style="margin-top:16px">{% csrf_token %}
+    <button class="btn" style="background:#fff;color:var(--cor1);font-size:1.1rem" {% if not restantes %}disabled{% endif %}>🎁 Abrir pacotinho</button></form>
+  {% else %}<p style="margin-top:12px"><a class="btn" style="background:#fff;color:var(--cor1)" href="{% url 'cadastro' %}">Crie sua conta e ganhe pacotinhos</a></p>{% endif %}
+</section>
+<div class="grade grade-larga">
+{% for c, tenho, pct in progresso %}
+  <div class="painel"><h2 style="margin-top:0"><a href="{% url 'album' c.pk %}">{{ c.emoji }} {{ c.nome }}</a></h2>
+    <p class="sutil">{{ c.descricao }}</p>
+    <div class="progresso"><div style="width:{{ pct }}%"></div></div>
+    <p class="sutil">{{ tenho }} de {{ c.total }} figurinhas ({{ pct }}%)</p></div>
+{% endfor %}
+</div>
+{% if user.is_authenticated %}<p><a class="btn btn-sec" href="{% url 'nova_figurinha' %}">+ Criar figurinha</a></p>{% endif %}
+{% endblock %}

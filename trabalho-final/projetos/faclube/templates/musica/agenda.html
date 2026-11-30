@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Agenda{% endblock %}
+{% block conteudo %}
+<h1>📅 Agenda de shows</h1>
+{% if user.is_authenticated %}<p><a class="btn" href="{% url 'novo_show' %}">+ Cadastrar show</a></p>{% endif %}
+<table class="tabela"><tr><th>Data</th><th>Artista</th><th>Local</th><th>Cidade</th></tr>
+{% for s in shows %}<tr><td>{{ s.data|date:"d/m/Y H:i" }}</td><td><a href="{% url 'artista' s.artista.pk %}">{{ s.artista.nome }}</a></td><td>{{ s.local }}</td><td>{{ s.cidade }}</td></tr>
+{% empty %}<tr><td colspan="4">Nenhum show cadastrado. Que tal cadastrar o próximo show que a equipe quer ver?</td></tr>{% endfor %}</table>
+{% endblock %}

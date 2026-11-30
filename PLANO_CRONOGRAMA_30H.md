@@ -23,9 +23,9 @@
 | **17** | E33 | 📝 **AP2** (Provas A/B) | Avaliação |
 | | E34 | Multi-stage builds + segurança (non-root, tags fixas) | Lab |
 | **18** | E35 | Tags, Docker Hub e registry privado (`registry:2`) | Lab |
-| | E36 | Troubleshooting ("Caça ao Bug") + lançamento do Projeto Integrador | Lab |
+| | E36 | Troubleshooting ("Caça ao Bug") + lançamento do Trabalho Final | Lab |
 | **19** | E37 | 🛠️ **Kahoot 03 + mentoria do projeto + tira-dúvidas pré-AP3** | Atividade / dúvidas |
-| | E38 | 🎤 Apresentação dos Projetos Integradores | Avaliação (banca) |
+| | E38 | 🎤 Apresentação do Trabalho Final (até 11/12/2026) | Avaliação (banca) |
 | **20** | E39 | 📝 **AP3 (Prova Final)** + encerramento — *semana de 2 h* | Avaliação |
 
 **Distribuição das 30 h:** 18 h de conteúdo/labs · 6 h de atividades e tira-dúvidas (E26, E32, E37) · 6 h de avaliações (AP2, Projeto, AP3).
@@ -45,7 +45,7 @@
 | Avaliação | Encontro | Arquivos |
 |---|---|---|
 | AP2 | E33 (sem. 17) | `semana-16-compose-avancado-e-ap2/provas/` |
-| Projeto Integrador | E38 (sem. 19) | `semana-19-troubleshooting-e-projeto/projeto-integrador/` |
+| Trabalho Final | E38 (sem. 19), até 11/12/2026 | `trabalho-final/` |
 | AP3 (Prova Final) | E39 (sem. 20) | `semana-20-avaliacao-final-e-fechamento/provas/` |
 
 ## Pendência de material

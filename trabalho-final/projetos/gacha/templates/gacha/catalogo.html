@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Personagens{% endblock %}
+{% block estilo %}{% include "gacha/_estilo.html" %}{% endblock %}
+{% block conteudo %}
+<h1>Personagens invocáveis</h1>
+<p class="sutil">Chances: 5★ {{ chance5|floatformat:1 }}% · 4★ {{ chance4|floatformat:0 }}% · 3★ o resto · 5★ garantido na {{ regras.PITY }}ª invocação sem 5★.</p>
+{% if user.is_authenticated %}<p><a class="btn btn-sec" href="{% url 'novo_personagem' %}">+ Criar personagem da equipe</a></p>{% endif %}
+{% for e, lista in por_estrela %}<h2>{{ e }}★ ({{ lista|length }})</h2>
+<div class="grade">{% for p in lista %}{% include "gacha/_heroi.html" %}{% endfor %}</div>{% endfor %}
+{% endblock %}

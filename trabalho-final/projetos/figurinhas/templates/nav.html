@@ -1,0 +1,5 @@
+<a href="{% url 'inicio' %}">Coleções</a>
+{% if user.is_authenticated %}<a href="{% url 'repetidas' %}">Repetidas</a>
+<a href="{% url 'mercado' %}">Mercado de trocas</a>
+<a href="{% url 'trocas' %}">Minhas trocas</a>{% endif %}
+<a href="{% url 'ranking' %}">Ranking</a>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}{{ p.nome }}{% endblock %}
+{% block conteudo %}
+<div class="duas-colunas">
+  <div>{% include "pokemons/_img.html" %}
+    <p style="display:flex;justify-content:space-between">
+      {% if anterior %}<a href="{% url 'detalhe' anterior.pk %}">← {{ anterior.nome }}</a>{% else %}<span></span>{% endif %}
+      {% if proximo %}<a href="{% url 'detalhe' proximo.pk %}">{{ proximo.nome }} →</a>{% endif %}</p>
+  </div>
+  <div>
+    <div class="sutil">#{{ p.numero|stringformat:"03d" }}</div>
+    <h1>{{ p.nome }}</h1>
+    <p>{% include "pokemons/_tipos.html" %}</p>
+    <p>{{ p.descricao }}</p>
+    <div class="painel">
+      <h2 style="margin-top:0">Atributos base <span class="sutil">(total {{ p.total }})</span></h2>
+      {% for nome, valor, pct in atributos %}
+      <div style="display:grid;grid-template-columns:110px 40px 1fr;gap:10px;align-items:center;margin:6px 0">
+        <b>{{ nome }}</b><span>{{ valor }}</span><div class="progresso"><div style="width:{{ pct }}%"></div></div></div>
+      {% endfor %}
+    </div>
+    <div class="painel">
+      <h2 style="margin-top:0">Na defesa</h2>
+      <p><b>Fraco contra:</b> {% for t, m, cor in fracos %}<span class="etiqueta" style="background:{{ cor }};color:#fff">{{ t }} {{ m|floatformat:"0" }}x</span>{% empty %}nada{% endfor %}</p>
+      <p><b>Resiste a:</b> {% for t, m, cor in resiste %}<span class="etiqueta" style="background:{{ cor }};color:#fff">{{ t }} {% if m == 0.25 %}¼{% else %}½{% endif %}x</span>{% empty %}nada{% endfor %}</p>
+      {% if imune %}<p><b>Imune a:</b> {% for t, cor in imune %}<span class="etiqueta" style="background:{{ cor }};color:#fff">{{ t }}</span>{% endfor %}</p>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

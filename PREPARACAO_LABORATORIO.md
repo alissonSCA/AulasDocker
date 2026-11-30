@@ -26,8 +26,8 @@ docker run --rm hello-world
 Evita que a rede da sala fique lenta com todas as equipes baixando ao mesmo tempo.
 
 ```bash
-for img in alpine alpine:3.19 ubuntu:22.04 nginx:alpine postgres:15-alpine \
-           adminer:4.8.1 golang:1.21 golang:1.21-alpine registry:2 hello-world; do
+for img in alpine alpine:3.19 alpine:3.20 ubuntu:22.04 nginx:alpine postgres:15-alpine postgres:16-alpine \
+           python:3.12-slim adminer:4.8.1 golang:1.21 golang:1.21-alpine registry:2 hello-world; do
   docker pull "$img"
 done
 ```
@@ -55,3 +55,14 @@ nano --version
 | Multi-stage e segurança | `golang:1.21`, `golang:1.21-alpine`, `alpine:3.19` |
 | Registry privado | `registry:2`, `alpine` |
 | Caça ao Bug | `alpine`, `nginx:alpine` |
+| Trabalho Final | `python:3.12-slim`, `postgres:16-alpine`, `alpine:3.20` |
+
+## Trabalho Final: cron e rclone
+
+```bash
+systemctl status cron          # o serviço do cron precisa estar ativo
+sudo -v ; curl https://rclone.org/install.sh | sudo bash   # ou: sudo apt install rclone
+rclone version
+```
+
+**✅ Resultado esperado:** `cron` em `active (running)` e o `rclone version` mostrando a versão. O passo a passo do Google Drive está em [`trabalho-final/guia-google-drive.md`](trabalho-final/guia-google-drive.md).

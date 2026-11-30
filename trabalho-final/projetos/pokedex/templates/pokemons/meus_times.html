@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Meus times{% endblock %}
+{% block conteudo %}
+<h1>Meus times</h1>
+<div class="painel"><form method="post" class="barra-busca" style="margin:0">{% csrf_token %}
+  <input type="text" name="nome" placeholder="Nome do novo time" required><button class="btn">Criar time</button></form></div>
+<div class="grade grade-larga">
+{% for t in times %}
+  <div class="painel"><h2 style="margin-top:0"><a href="{% url 'time' t.pk %}">{{ t.nome }}</a></h2>
+    <div class="sutil">{{ t.membros.count }}/6 pokémons · {{ t.vitorias }} vitória(s) · {{ t.derrotas }} derrota(s)</div>
+    <p>{% for m in t.membros.all %}<span class="etiqueta">{{ m }}</span>{% endfor %}</p></div>
+{% empty %}<p class="vazio">Você ainda não tem times. Crie o primeiro acima!</p>{% endfor %}
+</div>
+{% endblock %}
